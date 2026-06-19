@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "teratermmcp"
+version = "0.1.0"
+description = "Model Context Protocol (MCP) server that drives Tera Term sessions (SSH / Serial / Telnet)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "teratermmcp contributors" }]
+keywords = ["mcp", "teraterm", "ssh", "serial", "telnet", "automation"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Topic :: Terminals :: Terminal Emulators/X Terminals",
+]
+dependencies = [
+    "mcp>=1.2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+]
+
+[project.scripts]
+teratermmcp = "teratermmcp.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/fornixii/teratermmcp"
+"Tera Term" = "https://github.com/TeraTermProject/teraterm"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
